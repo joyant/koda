@@ -1,0 +1,23 @@
+{
+  "key1": "value1",
+  "key2": "value2",
+  "nested": {
+    "key3": "value3",
+    "key4": 10,
+    "key5": true,
+    "key6": null,
+    "nested2": {
+      "key7": "value7"
+    }
+  },
+  "array": [
+    "1",
+    "2"
+  ],
+  "arrayMap": [
+    {
+      "mk1": 5,
+      "mk2": 6
+    }
+  ]
+}

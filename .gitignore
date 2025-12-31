@@ -1,0 +1,6 @@
+.DS_Store
+vendor
+.idea
+/main
+__debug_bin
+.vscode

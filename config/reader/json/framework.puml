@@ -1,0 +1,84 @@
+@startuml
+package "config" {
+    interface Source
+    class file.Source       #LightGreen
+    class mongo.Source     #LightBlue
+    interface Reader
+    class json.Reader
+    interface Config
+    class default.Config
+    interface Watcher
+    class file.watcher
+}
+
+package "log" {
+    interface Field
+    abstract class Logger
+    class  default.Logger
+}
+
+package "metrics" {
+    class MetricCounter      #LightGreen
+    class MetricGauge        #LightBlue
+    class MetricHistogram    #LightBlue
+}
+
+package "ratelimiter" {
+    interface Limiter
+    class tokenbucket.Limiter      #LightBlue
+    class redisperiod.Limiter     #LightGreen
+}
+
+package "sentry" {
+    class Sentry
+}
+
+package "server" {
+    interface Server
+    class xgin.Server      #LightGreen
+    class  xgrpc.Server    #LightBlue
+}
+
+package "tracing" {
+    interface Tracer
+    class jaeger.Tracer       #LightBlue
+}
+
+package "util" {
+    class  xruntime
+    class xstring
+    class xdefer
+}
+
+package "client" {
+    interface Client
+    class http.Client       #LightBlue
+    class grpc.Client       #LightGreen
+}
+
+class Application {
+    Sources
+    Reader
+    Logger
+    Metrics: MetricCounter      #LightGreen
+    Metrics: MetricGauge        #LightBlue
+    Metrics: MetricHistogram    #LightBlue
+    Limiters
+    Sentry
+    Servers
+    Tracer
+    util: xruntime
+    util: xstring
+    util: xdefer
+}
+
+Application --> config
+Application --> log
+Application --> metrics
+Application --> ratelimiter
+Application --> sentry
+Application --> server
+Application --> tracing
+Application --> util
+Application --> client
+@enduml

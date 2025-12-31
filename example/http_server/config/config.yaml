@@ -1,0 +1,47 @@
+app_name: "http-example-service"
+server:
+  port: 8080
+  metrics_url_rules:
+    - pattern: '^(/data/)((\w+)-(\w+)-(\w+)-(\w+)-(\w+))'
+      replace: '/data/$$filekey'
+log:
+  debug: true
+  level: "debug"
+  add_caller: true
+  caller_skip: 2
+  discard: false
+  disable_sentry: false
+  sentry_level: "error"
+sentry:
+  dsn: ""
+  debug: true
+  attachStacktrace: true
+  sampleRate: 1.0
+  tracesSampleRate: 1.0
+  serverName: lem
+  release: "latest2"
+  environment: "local"
+  skipStacktrace: 0
+  ignoreErrors:
+    - "no"
+redis:
+  timeout: 1
+tracing:
+  sampler:
+    type: "probabilistic"
+    param: 1.0
+  headers:
+    TraceContextHeaderName: "x-tracing-id"
+ratelimiter:
+  middleware:
+    enable: true
+    cpu_threshold: 90 # percentage, default 90
+  limiters:
+    - id: "xxxx"        # unique id, hit this key
+      enable: true          # rule effective on or off
+      duration: 1m      # allow threshold requests in duration time
+      threshold: 2000
+    - id: "22"        # unique id, hit this key
+      enable: true          # rule effective on or off
+      duration: 10m      # allow threshold requests in duration time
+      threshold: 6000   

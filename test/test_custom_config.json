@@ -1,0 +1,28 @@
+{
+  "key2": "new_value2",
+  "nested": {
+    "key3": "new_value3",
+    "key4": 0,
+    "key5": false,
+    "key6": "not_null",
+    "nested2": {
+      "key7": "new_value7",
+      "key8": "new_value8"
+    }
+  },
+  "new_key": "new_value",
+  "array": [
+    "3",
+    "4"
+  ],
+  "arrayMap": [
+    {
+      "mk1": 1,
+      "mk2": 2
+    },
+    {
+      "mk1": 3,
+      "mk2": 4
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+package config {
+
+    interface Encoder <<interface>> {
+        + Encode(interface{}) ([]byte, error)
+        + Decode([]byte, interface{}) error
+        + String() string
+    }
+
+    class yamlEncoder implements Encoder {
+        + Encode(v interface{}) ([]byte, error)
+        + Decode(d []byte, v interface{}) error
+        + String() string
+    }
+
+    class tomlEncoder implements Encoder {
+        + Encode(v interface{}) ([]byte, error)
+        + Decode(d []byte, v interface{}) error
+        + String() string
+    }
+
+    class jsonEncoder implements Encoder {
+        + Encode(v interface{}) ([]byte, error)
+        + Decode(d []byte, v interface{}) error
+        + String() string
+    }
+
+    interface Reader <<interface>> {
+        + Merge(...*source.ChangeSet) (*source.ChangeSet, error)
+        + Values(*source.ChangeSet) (Values, error)
+        + String() string
+    }
+
+    class Options {
+        - Encoding map[string]Encoder
+    }
+
+    class jsonReader implements Reader {
+        - opts Options
+        - json Encoder
+        + Merge(changes ...*source.ChangeSet) (*source.ChangeSet, error)
+        + Values(ch *source.ChangeSet) (reader.Values, error)
+        + String() string
+    }
+
+    interface Values <<interface>> {
+        + Bytes() []byte
+        + Get(path ...string) Value
+        + Set(val interface{}, path ...string)
+        + Del(path ...string)
+        + Map() map[string]interface{}
+        + Scan(v interface{}) error
+    }
+
+    class jsonValues implements Values {
+        - ch *source.ChangeSet
+        - sj *simple.Json
+        + Get(path ...string) reader.Value
+        + Del(path ...string)
+        + Set(val interface{}, path ...string)
+        + Bytes() []byte
+        + Map() map[string]interface{}
+        + Scan(v interface{}) error
+        + String() string
+    }
+
+    interface Value <<interface>> {
+        + Bool(def bool) bool
+        + Int(def int) int
+        + String(def string) string
+        + Float64(def float64) float64
+        + Duration(def time.Duration) time.Duration
+        + StringSlice(def []string) []string
+        + StringMap(def map[string]string) map[string]string
+        + Scan(val interface{}) error
+        + Bytes() []byte
+        + Empty() bool
+    }
+
+    class jsonValue implements Value {
+        - Json *simple.Json
+        - Interface() interface{}
+        + Bool(def bool) bool
+        + Int(def int) int
+        + String(def string) string
+        + Float64(def float64) float64
+        + Duration(def time.Duration) time.Duration
+        + StringSlice(def []string) []string
+        + StringMap(def map[string]string) map[string]string
+        + Scan(val interface{}) error
+        + Bytes() []byte
+        + Empty() bool
+    }
+
+    interface Source <<interface>> {
+        + Read() (*ChangeSet, error)
+        + Write(*ChangeSet) error
+        + Watch() (Watcher, error)
+        + String() string
+    }
+
+    class Options {
+        - Format string
+        - Context context.Context
+    }
+
+    class ChangeSet {
+        - Data []byte
+        - Checksum string
+        - Format string
+        - Source string
+        - Timestamp time.Time
+        + Sum() string
+    }
+
+    interface Watcher <<interface>> {
+        + Next() (*ChangeSet, error)
+        + Stop() error
+    }
+
+    class CustomConfig {
+        + vals reader.Values
+        + NewCustomConfig(vals reader.Values)
+        + Get(path ...string) reader.Value
+    }
+
+    class DefaultConfig implements Config {
+        + Init(opts ...Option) error
+        + Options() Options
+        + Close() error
+        + Load(source ...source.Source) error
+        + Sync() error
+        + Watch(path ...string) (Watcher, error)
+        + Get(path ...string) reader.Value
+        + Bytes() []byte
+        + Scan(v interface{}) error
+        + Map() map[string]interface{}
+    }
+
+    interface Config <<interface>> {
+        + Init(opts ...Option) error
+        + Options() Options
+        + Close() error
+        + Load(source ...source.Source) error
+        + Sync() error
+        + Watch(path ...string) (Watcher, error)
+        + Get(path ...string) reader.Value
+        + Bytes() []byte
+        + Scan(v interface{}) error
+        + Map() map[string]interface{}
+    }
+
+    class Options {
+        - Loader loader.Loader
+        - Reader reader.Reader
+        - Source []source.Source
+        - Context context.Context
+    }
+
+    interface Watcher {
+        + Next() (reader.Value, error)
+        + Stop() error
+    }
+
+    interface Loader <<interface>> {
+        + Close() error
+        + Load(...source.Source) error
+        + Snapshot() (*Snapshot, error)
+        + Sync() error
+        + Watch(...string) (Watcher, error)
+        + String() string
+    }
+
+    interface Watcher {
+        + Next() (*Snapshot, error)
+        + Stop() error
+    }
+    defaultConfig -> loader
+    customConfig -> reader
+    jsonReader -> jsonEncoder
+    jsonValues -> jsonEncoder
+    jsonValue -> simple.Json
+    source -> watcher
+    loader -> Options
+    loader -> reader
+    loader -> source
+    loader -> Snapshot
+    Snapshot -> ChangeSet
+
+    class Snapshot {
+        - ChangeSet *source.ChangeSet
+        - Version string
+    }
+}
+
+@enduml

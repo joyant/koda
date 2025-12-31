@@ -1,0 +1,14 @@
+[server]
+port = 8001
+
+[log]
+dir = "/tmp"
+name = "koda.log"
+debug = true
+level = "debug"
+add_caller = true
+caller_skip = 2
+discard = false
+time_encoder = "ISO8601"
+disable_sentry = true
+sentry_level = "error"
