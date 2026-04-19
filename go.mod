@@ -1,8 +1,6 @@
 module github.com/joyant/koda
 
-go 1.24.0
-
-toolchain go1.24.11
+go 1.25.0
 
 require (
 	dario.cat/mergo v1.0.2
@@ -25,7 +23,7 @@ require (
 	go.uber.org/automaxprocs v1.6.0
 	go.uber.org/multierr v1.11.0
 	go.uber.org/zap v1.27.1
-	golang.org/x/time v0.14.0
+	golang.org/x/time v0.15.0
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20251222181119-0a764e51fe1b
 	google.golang.org/grpc v1.78.0
 	google.golang.org/protobuf v1.36.11
