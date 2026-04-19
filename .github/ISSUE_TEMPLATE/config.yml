@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Report
+    url: https://github.com/joyant/koda/blob/main/SECURITY.md
+    about: Please do not open public issues for vulnerabilities. Follow SECURITY.md.
+  - name: Support Guide
+    url: https://github.com/joyant/koda/blob/main/SUPPORT.md
+    about: Review SUPPORT.md before opening a question or troubleshooting issue.

@@ -1,14 +1,14 @@
 package main
 
 import (
-	"context"
 	"fmt"
 
 	"github.com/joyant/koda"
 	"github.com/joyant/koda/log"
 	"github.com/joyant/koda/server"
 	"github.com/joyant/koda/server/xgrpc"
-	"google.golang.org/grpc/examples/helloworld/helloworld"
+	"google.golang.org/grpc/health"
+	grpc_health_v1 "google.golang.org/grpc/health/grpc_health_v1"
 )
 
 func main() {
@@ -31,16 +31,8 @@ func main() {
 
 func startHTTPServer() server.Server {
 	s := xgrpc.DefaultConfig().BuildServer()
-	helloworld.RegisterGreeterServer(s, new(Greeter))
+	healthServer := health.NewServer()
+	healthServer.SetServingStatus("", grpc_health_v1.HealthCheckResponse_SERVING)
+	grpc_health_v1.RegisterHealthServer(s, healthServer)
 	return s
-}
-
-type Greeter struct {
-	helloworld.UnimplementedGreeterServer
-}
-
-func (g Greeter) SayHello(context context.Context, request *helloworld.HelloRequest) (*helloworld.HelloReply, error) {
-	return &helloworld.HelloReply{
-		Message: "Hello lele",
-	}, nil
 }

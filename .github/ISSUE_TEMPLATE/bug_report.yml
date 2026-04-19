@@ -1,0 +1,46 @@
+name: Bug Report
+description: Report a reproducible problem in Koda
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please provide enough detail for us to reproduce it.
+  - type: input
+    id: go-version
+    attributes:
+      label: Go Version
+      placeholder: go version go1.24.x ...
+    validations:
+      required: true
+  - type: input
+    id: package
+    attributes:
+      label: Affected Package
+      placeholder: server/xgin, config, log, tracing ...
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened?
+      placeholder: Describe the bug and the behavior you observed.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction Steps
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or Output
+      description: Remove secrets before pasting logs or config.

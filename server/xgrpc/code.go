@@ -1,16 +1,16 @@
 package xgrpc
 
 import (
-	"github.com/golang/protobuf/ptypes/any"
 	spb "google.golang.org/genproto/googleapis/rpc/status"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/types/known/anypb"
 )
 
 var OK = &spb.Status{
 	Code:    int32(codes.OK),
 	Message: "OK",
-	Details: make([]*any.Any, 0),
+	Details: make([]*anypb.Any, 0),
 }
 
 // ExtractCodes cause from error to ecode.
@@ -24,6 +24,6 @@ func ExtractCodes(e error) *spb.Status {
 	return &spb.Status{
 		Code:    int32(gst.Code()),
 		Message: gst.Message(),
-		Details: make([]*any.Any, 0),
+		Details: make([]*anypb.Any, 0),
 	}
 }

@@ -1,4 +1,4 @@
-// Package config is an interface for dynamic configuration.
+// Package config provides dynamic configuration loading, access, and watching.
 package config
 
 import (

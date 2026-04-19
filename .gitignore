@@ -4,3 +4,14 @@ vendor
 /main
 __debug_bin
 .vscode
+.env
+.env.*
+*.local
+config.local.*
+coverage.out
+coverage.html
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx

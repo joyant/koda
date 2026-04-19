@@ -26,10 +26,29 @@ Koda 是一款开箱即用的微服务开发框架，专为构建高效、可靠
 ## 安装
 
 ```bash
-go get github.com/joyant/koda
+go get github.com/joyant/koda@latest
 ```
 
+## 环境要求
+
+- Go 1.24+
+
 ## 快速开始
+
+本地体验 Koda 的最短路径，是直接使用仓库内置的 HTTP 示例和文件配置启动。
+
+```bash
+git clone https://github.com/joyant/koda.git
+cd koda
+go mod download
+
+export CONFIG_TYPE=file
+export CONFIG_FILE=./example/http_server/config/config.toml
+
+go run ./example/http_server
+```
+
+Koda 默认会尝试从远程配置中心加载配置。做本地开发时，如果没有准备 ACM 或 MSE，请显式设置 `CONFIG_TYPE=file`。
 
 ### HTTP 服务示例
 
@@ -96,6 +115,12 @@ Koda 采用结构化配置，默认支持 **TOML (推荐)**、YAML 和 JSON 格�
   - **MSE**: 如果设置了 `MSE_SERVER_ADDR` 环境变量。
   - **ACM (Nacos)**: 默认行为，需配置 `ACM_ENDPOINT` 等相关环境变量。
 
+### 使用提示
+
+- `profile` 相关端点默认会启动，但默认只监听 `127.0.0.1:9002`；如果要改成公网可访问，请先确认暴露风险。
+- 示例中的 `sentry.dsn` 只是占位值，切勿提交真实凭据、Token、私钥或 DSN。
+- 首次本地运行时，优先使用文件配置模式，不要直接依赖 ACM/MSE。
+
 ### 详细配置项
 
 #### 1. Server 配置 (`server`)
@@ -156,7 +181,15 @@ Koda 采用结构化配置，默认支持 **TOML (推荐)**、YAML 和 JSON 格�
 | `release` | string | 版本号 | `latest` |
 | `ignoreErrors` | []string | 忽略的错误消息 (正则匹配) | [] |
 
-#### 5. RateLimiter 配置 (`ratelimiter`)
+#### 5. Profile 配置 (`profile`)
+
+| 字段名 | 类型 | 说明 | 默认值 |
+| :--- | :--- | :--- | :--- |
+| `host` | string | Profile 服务监听地址 | `127.0.0.1` |
+| `port` | uint | Profile 服务监听端口 | `9002` |
+| `network` | string | 网络类型 | `tcp` |
+
+#### 6. RateLimiter 配置 (`ratelimiter`)
 
 | 字段名 | 类型 | 说明 | 默认值 |
 | :--- | :--- | :--- | :--- |
@@ -231,3 +264,12 @@ threshold = 1000
 ## 许可证
 
 MIT
+
+## 社区
+
+- 贡献指南：`CONTRIBUTING.md`
+- 安全策略：`SECURITY.md`
+- 支持说明：`SUPPORT.md`
+- 行为准则：`CODE_OF_CONDUCT.md`
+- 发布说明：`RELEASING.md`
+- 变更记录：`CHANGELOG.md`

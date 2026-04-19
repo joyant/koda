@@ -12,7 +12,7 @@ Thank you for your interest in contributing to Koda! We welcome contributions fr
 
 ## Development Setup
 
-1.  Ensure you have [Go](https://golang.org/doc/install) installed (version 1.18+ recommended).
+1.  Ensure you have [Go](https://golang.org/doc/install) installed (version 1.24+).
 2.  Clone the repository:
     ```bash
     git clone https://github.com/joyant/koda.git
@@ -22,6 +22,18 @@ Thank you for your interest in contributing to Koda! We welcome contributions fr
     ```bash
     go mod download
     ```
+
+## Local Example Setup
+
+Koda defaults to loading configuration from a remote configuration center unless `CONFIG_TYPE=file` is set.
+
+To run the bundled HTTP example locally, use the file-based configuration explicitly:
+
+```bash
+export CONFIG_TYPE=file
+export CONFIG_FILE=./example/http_server/config/config.toml
+go run ./example/http_server
+```
 
 ## Running Tests
 
@@ -47,3 +59,11 @@ golangci-lint run
 ## Reporting Issues
 
 If you find a bug or have a feature request, please open an issue on GitHub.
+
+## Security Reports
+
+Please do not report security vulnerabilities in public issues. Follow the process documented in `SECURITY.md`.
+
+## Support
+
+For usage questions and troubleshooting, please use the support guidance documented in `SUPPORT.md`.

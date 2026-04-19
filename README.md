@@ -26,10 +26,29 @@ Koda is an out-of-the-box microservice framework designed for building efficient
 ## Installation
 
 ```bash
-go get github.com/joyant/koda
+go get github.com/joyant/koda@latest
 ```
 
+## Requirements
+
+- Go 1.24+
+
 ## Quick Start
+
+The easiest way to try Koda locally is to run the bundled HTTP example with file-based configuration.
+
+```bash
+git clone https://github.com/joyant/koda.git
+cd koda
+go mod download
+
+export CONFIG_TYPE=file
+export CONFIG_FILE=./example/http_server/config/config.toml
+
+go run ./example/http_server
+```
+
+By default, Koda tries to load configuration from a remote configuration center. For local development, explicitly set `CONFIG_TYPE=file` unless you have ACM or MSE configured.
 
 ### HTTP Server Example
 
@@ -96,6 +115,12 @@ Set the `CONFIG_TYPE` environment variable to specify the configuration source:
   - **MSE**: If the `MSE_SERVER_ADDR` environment variable is set.
   - **ACM (Nacos)**: Default behavior; requires configuration of `ACM_ENDPOINT` and other related environment variables.
 
+### Operational Notes
+
+- `profile` endpoints are enabled unless disabled explicitly and bind to `127.0.0.1:9002` by default; review exposure before changing that for public networks.
+- `sentry.dsn` in the example is a placeholder. Never commit real credentials, DSNs, tokens, or private keys.
+- For first-time local runs, prefer the file-based example configuration over ACM/MSE.
+
 ### Configuration Items
 
 #### 1. Server Configuration (`server`)
@@ -156,7 +181,15 @@ Configuration for Jaeger-based distributed tracing.
 | `release` | string | Version number | `latest` |
 | `ignoreErrors` | []string | Ignored error messages (regex matching) | [] |
 
-#### 5. RateLimiter Configuration (`ratelimiter`)
+#### 5. Profile Configuration (`profile`)
+
+| Field Name | Type | Description | Default Value |
+| :--- | :--- | :--- | :--- |
+| `host` | string | Profile server listening address | `127.0.0.1` |
+| `port` | uint | Profile server listening port | `9002` |
+| `network` | string | Network type | `tcp` |
+
+#### 6. RateLimiter Configuration (`ratelimiter`)
 
 | Field Name | Type | Description | Default Value |
 | :--- | :--- | :--- | :--- |
@@ -231,3 +264,12 @@ threshold = 1000
 ## License
 
 MIT
+
+## Community
+
+- Contribution guide: `CONTRIBUTING.md`
+- Security policy: `SECURITY.md`
+- Support guide: `SUPPORT.md`
+- Code of conduct: `CODE_OF_CONDUCT.md`
+- Release guide: `RELEASING.md`
+- Changelog: `CHANGELOG.md`

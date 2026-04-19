@@ -26,7 +26,7 @@ func FromConfig(key string) *Config {
 
 func DefaultConfig() *Config {
 	return &Config{
-		Host:    "",
+		Host:    "127.0.0.1",
 		Network: "tcp",
 		Port:    9002,
 	}
