@@ -1,15 +1,13 @@
 module github.com/joyant/koda
 
-go 1.24.0
-
-toolchain go1.24.11
+go 1.25.0
 
 require (
 	dario.cat/mergo v1.0.2
 	github.com/BurntSushi/toml v1.6.0
 	github.com/bitly/go-simplejson v0.5.1
 	github.com/fsnotify/fsnotify v1.9.0
-	github.com/getsentry/sentry-go v0.40.0
+	github.com/getsentry/sentry-go v0.46.0
 	github.com/ghodss/yaml v1.0.0
 	github.com/gin-gonic/gin v1.11.0
 	github.com/go-kratos/aegis v0.2.0
